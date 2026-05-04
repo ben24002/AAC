@@ -1,0 +1,51 @@
+--- Page 1 ---
+ 
+Exercice n°01 : Le problème de « la Plus Courte Distance »
+On considère un réseau routier composé d’un ensemble de villes et d’un ensemble d’arcs où la valeur de
+chaque arc représente la distance du chemin direct reliant les deux villes de cet arc. Un exemple d’un réseau
+routier est donné par la figure suivante :
+Un réseau  de  N villes peut être modélisé par une  matrice d’adjacence  M composée de  N lignes et  N
+colonnes où M[i][j] est égale à la distance de l’arc reliant les deux villes i et j, ou 0 si cet arc n’existe pas.
+1.Proposez une fonction récursive  PCD(M,  S,  D) qui prend en entrée la matrice d’adjacence  M, les
+numéros de la ville source S et la ville de destination D, et qui retourne la Plus Courte Distance entre S et
+D. Le problème peut être résolu d’une façon récursive comme suit  :
+Trouver toutes les villes adjacentes à S dans M ;
+Pour chaque ville adjacente A, la distance menant à de S à D via A est donnée par :
+sol_possible = (distance de S à A) + PCD(M, A, D)
+Le minimum entre toutes les distances possibles représente la distance minimale de S à D, à retourner.
+Penser au cas d’arrêt de la récursivité.
+2.Testez la fonction proposée en utilisant le réseau routier de la figure ci-dessus. Par exemple, la plus
+courte distance entre 0 et 5 doit être égale à 18.
+3.En affichant les deux villes S et D à chaque appel récursif, montrez qu'il y a une répétition de calculs.
+4.On veut appliquer le concept de la Programmation Dynamique  pour éviter les répétitions de calculs
+dans la méthode proposée. Pour cela, proposez une fonction PCD_PRD(M, S, D, Memo = { }) où Memo est
+un dictionnaire qui doit enregistrer le résultat de chaque appel récursif. De plus, à chaque appel récursif, si
+on détecte via Memo que cet ap pel a été déjà exécuté, donc on retourne directement son résultat sans devoir
+l’exécuter à nouveau.TP 6 : Programmation DynamiqueAnnée Universitaire 2025-2026
+AAC (Algorithmique Avancée et Complexité)Université Abou Bekr-Belkaïd – Tlemcen
+Faculté des Sciences
+Département d’Informatique                     
+
+--- Page 2 ---
+5.À travers un simple affichage à chaque appel récursif, montrez que  PCD_PRD ne répète pas les
+calculs.
+Exercice n°02 : Le problème du « Plus Court Chemin » sans Programmation Dynamique
+1.Proposez une fonction distanceChemin(M, Chemin)  qui prend en entrée un chemin sous forme de
+liste d’entiers et qui retourne sa distance en utilisant la matrice d’adjacence M.
+Exemple     :   à la base du réseau routier donné par la figure ci-dessus, la distance du chemin [0, 1, 4, 3, 5] doit
+être 21.
+2.Proposez une fonction récursive PCC_Complet(M, S, D)  qui retourne le plus court chemin menant de
+S à D et non pas juste la distance minimale comme dans Exercice n°01. Voici quelques indications  :
+•Le cas d’arrêt doit être changé pour retourner un chemin contenant juste la ville de destination (une
+liste [ D ]).
+•Chaque ville A adjacente à S nécessite un appel récursif PCC_ Complet(M, A, D)  qui retourne un
+chemin sous forme d’une liste connectant A à D. La ville S doit être ajoutée au début de ce chemin
+(utilisez la fonction de liste insert(pos, val)). Le chemin modifié représente un chemin possible de S à
+D.
+•Le but est passer par tous les chemins possibles, calculer la distance de chaque chemin (en utilisant
+distanceChemin), et de retourner celui qui a la plus petite distance.
+3.Testez la fonction pour  S=0 et D=5 pour voir si elle retourne bien le chemin le plus court  [0, 2, 3, 5].
+Exercice n°03 : Le problème du « Plus Court Chemin » avec Programmation Dynamique
+Proposez une fonction récursive  PCC_Complet_PRD(M, S, D, Memo = { })  qui retourne le plus court
+chemin menant de S à D sans répétition de calculs. Le but consiste à modifier la fonction PCC_Complet
+en enregistrant le chemin trouvé pour chaque appel récursif dans Memo.
